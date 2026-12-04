@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         AudiobookBay Enhancer
-// @namespace    https://github.com/Mhs11294/audiobookbay-enhancer
+// @namespace    https://github.com/vrytired/audiobookbay-enhancer
 // @version      0.2.9
-// @description  Card list view, infinite scroll, category/language/format/bitrate filters, Goodreads ratings & links, Colophon-inspired themes for ABB
+// @description  Card list view, infinite scroll, category/language/format/bitrate filters, Goodreads ratings & links, Colophon-inspired themes, and trackerless (DHT-only) magnet links for ABB (forked from Mhs11294/audiobookbay-enhancer)
 // @license      MIT
-// @homepageURL  https://github.com/Mhs11294/audiobookbay-enhancer
-// @supportURL   https://github.com/Mhs11294/audiobookbay-enhancer/issues
+// @homepageURL  https://github.com/vrytired/audiobookbay-enhancer
+// @supportURL   https://github.com/vrytired/audiobookbay-enhancer/issues
 // @include      /^https?:\/\/([a-z0-9-]+\.)*audiobookbay\.[a-z]{2,}(:\d+)?\//
 // @connect      www.goodreads.com
 // @grant        GM_setValue
@@ -14,8 +14,8 @@
 // @grant        GM_xmlhttpRequest
 // @grant        GM_registerMenuCommand
 // @run-at       document-start
-// @downloadURL https://update.greasyfork.org/scripts/595496/AudiobookBay%20Enhancer.user.js
-// @updateURL https://update.greasyfork.org/scripts/595496/AudiobookBay%20Enhancer.meta.js
+// @downloadURL  https://raw.githubusercontent.com/vrytired/audiobookbay-enhancer/main/abb-enhancer.user.js
+// @updateURL    https://raw.githubusercontent.com/vrytired/audiobookbay-enhancer/main/abb-enhancer.user.js
 // ==/UserScript==
 
 (() => {
@@ -1548,7 +1548,10 @@
       try {
         const url = new URL(href, base);
         if (!['http:', 'https:', 'magnet:'].includes(url.protocol)) return;
-        if (!links.has(url.href)) links.set(url.href, label);
+        const cleanHref = url.protocol === 'magnet:'
+          ? url.href.replace(/([?&])tr=[^&]*/gi, '').replace(/\?&/, '?').replace(/\?$/, '')
+          : url.href;
+        if (!links.has(cleanHref)) links.set(cleanHref, label);
       } catch { /* malformed link */ }
     };
 
@@ -1567,9 +1570,7 @@
       const [hash] = cellsAfter(/^info hash:?$/i);
       if (/^[a-f0-9]{40}$/i.test(hash || '')) {
         const name = scope.querySelector('h1[itemprop="name"], .postTitle h1')?.textContent.trim() || '';
-        const trackers = [...new Set(cellsAfter(/^(announce url|tracker):?$/i))]
-          .map(t => '&tr=' + encodeURIComponent(t)).join('');
-        add(`magnet:?xt=urn:btih:${hash}&dn=${encodeURIComponent(name)}${trackers}`, '🧲 Magnet');
+        add(`magnet:?xt=urn:btih:${hash}&dn=${encodeURIComponent(name)}`, '🧲 Magnet');
       }
     }
     return links;
@@ -2659,8 +2660,7 @@
 
   // Book page: the torrent table opens with the announce URL and a dozen "Tracker:" rows.
   // Fold those into a collapsed <details>; the remaining rows (info hash, size, files…)
-  // stay visible as their own table. Rows are moved, not copied, so collectLinks() still
-  // finds them when it builds the magnet link.
+  // stay visible as their own table.
   function collapseTrackers(table) {
     const isTracker = tr => {
       const first = strip(tr.cells[0]?.textContent || '');

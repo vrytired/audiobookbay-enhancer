@@ -1,12 +1,12 @@
 # AudiobookBay Enhancer
 
-Userscript that gives audiobookbay.lu a modern card layout, infinite scroll,
+Fork of [Mhs11294/audiobookbay-enhancer](https://github.com/Mhs11294/audiobookbay-enhancer) that gives audiobookbay.lu a modern card layout, infinite scroll,
 filters (category, language, format, bitrate, Goodreads rating), direct
-Goodreads links with ratings, and some Colophon-inspired themes.
+Goodreads links with ratings, trackerless (DHT-only) magnet links, and some Colophon-inspired themes.
 
 ## Install
 1. Install Violentmonkey [https://violentmonkey.github.io/] or some other userscript manager.
-2. Click **[Install script](https://raw.githubusercontent.com/Mhs11294/audiobookbay-enhancer/main/abb-enhancer.user.js)**
+2. Click **[Install script](https://raw.githubusercontent.com/vrytired/audiobookbay-enhancer/main/abb-enhancer.user.js)**
    and confirm in the dialog. Updates arrive automatically.
 
 ## Privacy
