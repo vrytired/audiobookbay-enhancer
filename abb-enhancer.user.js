@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         AudiobookBay Enhancer
 // @namespace    https://github.com/vrytired/audiobookbay-enhancer
-// @version      0.2.9
-// @description  Card list view, infinite scroll, category/language/format/bitrate filters, Goodreads ratings & links, Colophon-inspired themes, and trackerless (DHT-only) magnet links for ABB (forked from Mhs11294/audiobookbay-enhancer)
+// @version      0.3.0
+// @description  Card list view, infinite scroll, category/language/format/bitrate filters, Goodreads ratings & links, Colophon-inspired themes, trackerless (DHT-only) magnet links, and a mobile-friendly responsive layout for ABB (forked from Mhs11294/audiobookbay-enhancer)
 // @license      MIT
 // @homepageURL  https://github.com/vrytired/audiobookbay-enhancer
 // @supportURL   https://github.com/vrytired/audiobookbay-enhancer/issues
@@ -28,49 +28,49 @@
      ===================================================================== */
   const RAW = {
     /* --- dark --- */
-    'rr-dark':              ['#120f0e','#ededec','#aaa39e','#1b1816','#262321','#34251a','#d9af7f','#2c2826','#393431','#79716b','#d3a46e','#402d1d'],
-    'catppuccin-mocha':     ['#1e1e2e','#cdd6f4','#a6adc8','#313244','#3b3c4f','#3c3d50','#cea9fa','#585b70','#3d3e51','#cba6f7','#cba6f7','#45475a'],
-    'catppuccin-macchiato': ['#24273a','#cad3f5','#a5adcb','#363a4f','#3f4459','#40445a','#d5b4ff','#5b6078','#41455c','#c6a0f6','#c6a0f6','#494d64'],
-    'catppuccin-frappe':    ['#303446','#c6d0f5','#adb5d6','#414559','#494e63','#4a4f64','#c6d0f5','#626880','#4b5066','#ca9ee6','#d0a4ed','#51576d'],
-    'solarized-dark':       ['#002b36','#8e9fa1','#879ea5','#073642','#133d48','#024558','#9eb0b2','#153a44','#1e4049','#268bd2','#41a1ea','#004053'],
-    'nord':                 ['#2e3440','#eceff4','#d8dee9','#3b4252','#464d5c','#434c5e','#eceff4','#454b57','#505561','#88c0d0','#88c0d0','#4c566a'],
-    'monokai':              ['#272822','#f8f8f2','#aaa691','#3b3a32','#47463e','#434239','#66d9ef','#40413b','#4b4c46','#66d9ef','#66d9ef','#49483e'],
-    'sonokai':              ['#2c2e34','#e2e2e3','#a5aab7','#33353f','#3e4049','#363944','#76cce0','#181819','#4c4e53','#76cce0','#76cce0','#414550'],
-    'ayu-dark':             ['#0d1017','#bfbdb6','#7e879e','#141821','#1c222a','#1b202a','#e6b450','#1b1f29','#262f33','#e6b450','#e6b450','#212732'],
-    'ayu-mirage':           ['#1f2430','#cccac2','#929daf','#282e3b','#2f3844','#2d3443','#fc6',   '#171b24','#36444b','#fc6',   '#fc6',   '#313949'],
-    'everforest-dark':      ['#2d353b','#d3c6aa','#a5b2a9','#343f44','#3b484c','#3d484d','#b4cd8c','#4f585e','#425255','#a7c080','#a7c080','#475258'],
-    'iceberg':              ['#161821','#c6c8d1','#8a8fa9','#1e2132','#282b3c','#272c42','#e2e4ed','#0f1117','#343640','#84a0c6','#84a0c6','#5b6389'],
-    'kanagawa-wave':        ['#1f1f28','#dcd7ba','#99988f','#2a2a37','#373341','#363646','#dcd7ba','#16161d','#453c47','#7e9cd8','#7e9cd8','#2d4f67'],
-    'kanagawa-dragon':      ['#181616','#c5c9c5','#899289','#282727','#303130','#393836','#c5c9c5','#0d0c0c','#343534','#8ba4b0','#8ba4b0','#2d4f67'],
-    'nightfox':             ['#192330','#cdcecf','#8e9bad','#212e3f','#2b3848','#29394f','#cdcecf','#39506d','#38414d','#719cd6','#729ed8','#3c5372'],
-    'rose-pine':            ['#191724','#e0def4','#928eac','#1f1d2e','#2a283a','#26233a','#ebbcba','#524f67','#3b3948','#ebbcba','#ebbcba','#403d52'],
-    'rose-pine-moon':       ['#232136','#e0def4','#9e9ab8','#2a273f','#35324a','#393552','#ed9d9a','#56526e','#444258','#ea9a97','#ea9a97','#44415a'],
-    'tokyo-night':          ['#1a1b26','#c0caf5','#8b96c3','#292e42','#32384d','#283457','#c0caf5','#3b4261','#37394a','#7aa2f7','#7aa2f7','#394b70'],
-    'tokyo-night-storm':    ['#24283b','#c0caf5','#949fcd','#292e42','#32384d','#2e3c64','#c0caf5','#3b4261','#40455c','#7aa2f7','#7aa2f7','#394b70'],
-    'night-owl':            ['#011627','#d6deeb','#94a0b0','#0b2942','#19344d','#15334b','#82aaff','#5f7e97','#25384a','#82aaff','#82aaff','#1d3b53'],
-    'github-dark':          ['#0d1117','#e6edf3','#848c98','#161b22','#22272e','#1f242c','#3b8bff','#30363d','#31363c','#2f81f7','#3889ff','#13233a'],
-    'vitesse-dark':         ['#121212','#dbd7ca','#9c9991','#181818','#232322','#222',   '#599f81','#252525','#343331','#4d9375','#529879','#292929'],
-    'flexoki-dark':         ['#100f0f','#cecdc3','#8a8883','#1c1b1a','#262624','#343331','#cecdc3','#282726','#2f2f2d','#4385be','#4b8dc6','#403e3c'],
-    'dracula':              ['#282a36','#f8f8f2','#90a2d7','#343746','#424450','#424450','#ccabff','#191a21','#21222c','#906ce8','#bd93f9','#44475a'],
-    'onedark':              ['#282c34','#abb2bf','#939aa9','#2c313a','#21252b','#323842','#6dbcfc','#181a1f','#1d1f23','#828997','#61afef','#3e4451'],
+    'rr-dark': ['#120f0e', '#ededec', '#aaa39e', '#1b1816', '#262321', '#34251a', '#d9af7f', '#2c2826', '#393431', '#79716b', '#d3a46e', '#402d1d'],
+    'catppuccin-mocha': ['#1e1e2e', '#cdd6f4', '#a6adc8', '#313244', '#3b3c4f', '#3c3d50', '#cea9fa', '#585b70', '#3d3e51', '#cba6f7', '#cba6f7', '#45475a'],
+    'catppuccin-macchiato': ['#24273a', '#cad3f5', '#a5adcb', '#363a4f', '#3f4459', '#40445a', '#d5b4ff', '#5b6078', '#41455c', '#c6a0f6', '#c6a0f6', '#494d64'],
+    'catppuccin-frappe': ['#303446', '#c6d0f5', '#adb5d6', '#414559', '#494e63', '#4a4f64', '#c6d0f5', '#626880', '#4b5066', '#ca9ee6', '#d0a4ed', '#51576d'],
+    'solarized-dark': ['#002b36', '#8e9fa1', '#879ea5', '#073642', '#133d48', '#024558', '#9eb0b2', '#153a44', '#1e4049', '#268bd2', '#41a1ea', '#004053'],
+    'nord': ['#2e3440', '#eceff4', '#d8dee9', '#3b4252', '#464d5c', '#434c5e', '#eceff4', '#454b57', '#505561', '#88c0d0', '#88c0d0', '#4c566a'],
+    'monokai': ['#272822', '#f8f8f2', '#aaa691', '#3b3a32', '#47463e', '#434239', '#66d9ef', '#40413b', '#4b4c46', '#66d9ef', '#66d9ef', '#49483e'],
+    'sonokai': ['#2c2e34', '#e2e2e3', '#a5aab7', '#33353f', '#3e4049', '#363944', '#76cce0', '#181819', '#4c4e53', '#76cce0', '#76cce0', '#414550'],
+    'ayu-dark': ['#0d1017', '#bfbdb6', '#7e879e', '#141821', '#1c222a', '#1b202a', '#e6b450', '#1b1f29', '#262f33', '#e6b450', '#e6b450', '#212732'],
+    'ayu-mirage': ['#1f2430', '#cccac2', '#929daf', '#282e3b', '#2f3844', '#2d3443', '#fc6', '#171b24', '#36444b', '#fc6', '#fc6', '#313949'],
+    'everforest-dark': ['#2d353b', '#d3c6aa', '#a5b2a9', '#343f44', '#3b484c', '#3d484d', '#b4cd8c', '#4f585e', '#425255', '#a7c080', '#a7c080', '#475258'],
+    'iceberg': ['#161821', '#c6c8d1', '#8a8fa9', '#1e2132', '#282b3c', '#272c42', '#e2e4ed', '#0f1117', '#343640', '#84a0c6', '#84a0c6', '#5b6389'],
+    'kanagawa-wave': ['#1f1f28', '#dcd7ba', '#99988f', '#2a2a37', '#373341', '#363646', '#dcd7ba', '#16161d', '#453c47', '#7e9cd8', '#7e9cd8', '#2d4f67'],
+    'kanagawa-dragon': ['#181616', '#c5c9c5', '#899289', '#282727', '#303130', '#393836', '#c5c9c5', '#0d0c0c', '#343534', '#8ba4b0', '#8ba4b0', '#2d4f67'],
+    'nightfox': ['#192330', '#cdcecf', '#8e9bad', '#212e3f', '#2b3848', '#29394f', '#cdcecf', '#39506d', '#38414d', '#719cd6', '#729ed8', '#3c5372'],
+    'rose-pine': ['#191724', '#e0def4', '#928eac', '#1f1d2e', '#2a283a', '#26233a', '#ebbcba', '#524f67', '#3b3948', '#ebbcba', '#ebbcba', '#403d52'],
+    'rose-pine-moon': ['#232136', '#e0def4', '#9e9ab8', '#2a273f', '#35324a', '#393552', '#ed9d9a', '#56526e', '#444258', '#ea9a97', '#ea9a97', '#44415a'],
+    'tokyo-night': ['#1a1b26', '#c0caf5', '#8b96c3', '#292e42', '#32384d', '#283457', '#c0caf5', '#3b4261', '#37394a', '#7aa2f7', '#7aa2f7', '#394b70'],
+    'tokyo-night-storm': ['#24283b', '#c0caf5', '#949fcd', '#292e42', '#32384d', '#2e3c64', '#c0caf5', '#3b4261', '#40455c', '#7aa2f7', '#7aa2f7', '#394b70'],
+    'night-owl': ['#011627', '#d6deeb', '#94a0b0', '#0b2942', '#19344d', '#15334b', '#82aaff', '#5f7e97', '#25384a', '#82aaff', '#82aaff', '#1d3b53'],
+    'github-dark': ['#0d1117', '#e6edf3', '#848c98', '#161b22', '#22272e', '#1f242c', '#3b8bff', '#30363d', '#31363c', '#2f81f7', '#3889ff', '#13233a'],
+    'vitesse-dark': ['#121212', '#dbd7ca', '#9c9991', '#181818', '#232322', '#222', '#599f81', '#252525', '#343331', '#4d9375', '#529879', '#292929'],
+    'flexoki-dark': ['#100f0f', '#cecdc3', '#8a8883', '#1c1b1a', '#262624', '#343331', '#cecdc3', '#282726', '#2f2f2d', '#4385be', '#4b8dc6', '#403e3c'],
+    'dracula': ['#282a36', '#f8f8f2', '#90a2d7', '#343746', '#424450', '#424450', '#ccabff', '#191a21', '#21222c', '#906ce8', '#bd93f9', '#44475a'],
+    'onedark': ['#282c34', '#abb2bf', '#939aa9', '#2c313a', '#21252b', '#323842', '#6dbcfc', '#181a1f', '#1d1f23', '#828997', '#61afef', '#3e4451'],
     /* --- light --- */
-    'rr-light':             ['#fbfaf8','#191615','#5d554f','#fff',   '#f1f0ee','#f7eddf','#62341d','#e5e2df','#d9d5d0','#90837b','#804d35','#f2e4cf'],
-    'nord-light':           ['#e5e9f0','#2e3440','#4c566a','#eceff4','#dde1e6','#e1e6ee','#2e3440','#d8dee9','#c9cdd5','#5e81ac','#40628b','#d8dee9'],
-    'ayu-light':            ['#f8f9fa','#5c6166','#616c7c','#fcfcfc','#f0f0f1','#f2f2f3','#5c6166','#eaedef','#e1e2e4','#cc7a00','#9c5d00','#e8eaed'],
-    'everforest-light':     ['#f4f0d9','#5b6971','#5c6b5b','#fdf6e3','#efecd9','#e6e2cc','#546169','#bdc3af','#d9dec8','#7a8c00','#5e6e00','#e0dcc7'],
-    'gruvbox-light':        ['#fbf1c7','#3c3836','#716355','#f9f5d7','#ece6ca','#ebdbb2','#3c3836','#bdae93','#e1d3b0','#af3a03','#af3a03','#d5c4a1'],
-    'iceberg-light':        ['#dcdfe7','#33374c','#555b73','#e8e9ec','#dadbe0','#c9cdd7','#33374c','#cad0de','#c2c5d0','#2d539e','#2d539e','#a7b2cd'],
-    'kanagawa-lotus':       ['#e5ddb0','#545464','#5c5b52','#f2ecbc','#efdeb2','#e4d794','#434252','#d5cea3','#ddc3a1','#4d699b','#3f5b8b','#9fb5c9'],
-    'rose-pine-dawn':       ['#faf4ed','#464261','#696582','#fffaf3','#f4ebe4','#f2e9e1','#464261','#cecacd','#e4d8d1','#c87471','#a0514e','#dfdad9'],
-    'tokyo-night-day':      ['#d0d5e3','#2a51ae','#4e557a','#e1e2e7','#d5d7e4','#c4c8da','#1b409c','#a8aecb','#b8c2dd','#2272dd','#0053b3','#b3b8d1'],
-    'light-owl':            ['#f6f6f6','#403f53','#696878','#fbfbfb','#ededee','#e0e7ea','#403f53','#d9d9d9','#dadade','#4876d6','#3965c4','#d3e8f8'],
-    'github-light':         ['#f6f8fa','#1f2328','#626a73','#fff',   '#edeeee','#f4f6f8','#0567d8','#d0d7de','#d4d7d9','#0969da','#0064d5','#ddf4ff'],
-    'vitesse-light':        ['#f7f7f7','#393a34','#696a65','#fff',   '#f0f0ef','#f1f0e9','#1c6b48','#f0f0f0','#dadad9','#1c6b48','#1c6b48','#e7e5db'],
-    'flexoki-light':        ['#f2f0e5','#100f0f','#65645f','#fffcf0','#ece9de','#dad8ce','#16559c','#e6e4d9','#ceccc3','#205ea6','#205ea6','#cecdc3'],
-    'one-light':            ['#fafafa','#383a42','#686b76','#fff',   '#f0f0f1','#e5e5e6','#383a42','#dbdbdc','#dcdcde','#4078f2','#2e63db','#dbdbdc'],
-    'alucard':              ['#ece9df','#1f1f1f','#666046','#fffbeb','#edeadb','#ece9df','#6348c7','#bcbab3','#ccc9c1','#644ac9','#644ac9','#dedccf'],
-    'latte':                ['#e6e9ef','#4c4f69','#5c5f77','#eff1f5','#dbdfe5','#dfdbed','#6d27c3','#d2d6df','#c3c7d2','#6a6e8b','#812fe6','#ccd0da'],
-    'solarized':            ['#f9f2df','#38525a','#51666d','#fdf6e3','#ede8d5','#f6efdc','#015f98','#dddbcb','#cdcfc3','#547884','#0069a7','#eee8d5'],
+    'rr-light': ['#fbfaf8', '#191615', '#5d554f', '#fff', '#f1f0ee', '#f7eddf', '#62341d', '#e5e2df', '#d9d5d0', '#90837b', '#804d35', '#f2e4cf'],
+    'nord-light': ['#e5e9f0', '#2e3440', '#4c566a', '#eceff4', '#dde1e6', '#e1e6ee', '#2e3440', '#d8dee9', '#c9cdd5', '#5e81ac', '#40628b', '#d8dee9'],
+    'ayu-light': ['#f8f9fa', '#5c6166', '#616c7c', '#fcfcfc', '#f0f0f1', '#f2f2f3', '#5c6166', '#eaedef', '#e1e2e4', '#cc7a00', '#9c5d00', '#e8eaed'],
+    'everforest-light': ['#f4f0d9', '#5b6971', '#5c6b5b', '#fdf6e3', '#efecd9', '#e6e2cc', '#546169', '#bdc3af', '#d9dec8', '#7a8c00', '#5e6e00', '#e0dcc7'],
+    'gruvbox-light': ['#fbf1c7', '#3c3836', '#716355', '#f9f5d7', '#ece6ca', '#ebdbb2', '#3c3836', '#bdae93', '#e1d3b0', '#af3a03', '#af3a03', '#d5c4a1'],
+    'iceberg-light': ['#dcdfe7', '#33374c', '#555b73', '#e8e9ec', '#dadbe0', '#c9cdd7', '#33374c', '#cad0de', '#c2c5d0', '#2d539e', '#2d539e', '#a7b2cd'],
+    'kanagawa-lotus': ['#e5ddb0', '#545464', '#5c5b52', '#f2ecbc', '#efdeb2', '#e4d794', '#434252', '#d5cea3', '#ddc3a1', '#4d699b', '#3f5b8b', '#9fb5c9'],
+    'rose-pine-dawn': ['#faf4ed', '#464261', '#696582', '#fffaf3', '#f4ebe4', '#f2e9e1', '#464261', '#cecacd', '#e4d8d1', '#c87471', '#a0514e', '#dfdad9'],
+    'tokyo-night-day': ['#d0d5e3', '#2a51ae', '#4e557a', '#e1e2e7', '#d5d7e4', '#c4c8da', '#1b409c', '#a8aecb', '#b8c2dd', '#2272dd', '#0053b3', '#b3b8d1'],
+    'light-owl': ['#f6f6f6', '#403f53', '#696878', '#fbfbfb', '#ededee', '#e0e7ea', '#403f53', '#d9d9d9', '#dadade', '#4876d6', '#3965c4', '#d3e8f8'],
+    'github-light': ['#f6f8fa', '#1f2328', '#626a73', '#fff', '#edeeee', '#f4f6f8', '#0567d8', '#d0d7de', '#d4d7d9', '#0969da', '#0064d5', '#ddf4ff'],
+    'vitesse-light': ['#f7f7f7', '#393a34', '#696a65', '#fff', '#f0f0ef', '#f1f0e9', '#1c6b48', '#f0f0f0', '#dadad9', '#1c6b48', '#1c6b48', '#e7e5db'],
+    'flexoki-light': ['#f2f0e5', '#100f0f', '#65645f', '#fffcf0', '#ece9de', '#dad8ce', '#16559c', '#e6e4d9', '#ceccc3', '#205ea6', '#205ea6', '#cecdc3'],
+    'one-light': ['#fafafa', '#383a42', '#686b76', '#fff', '#f0f0f1', '#e5e5e6', '#383a42', '#dbdbdc', '#dcdcde', '#4078f2', '#2e63db', '#dbdbdc'],
+    'alucard': ['#ece9df', '#1f1f1f', '#666046', '#fffbeb', '#edeadb', '#ece9df', '#6348c7', '#bcbab3', '#ccc9c1', '#644ac9', '#644ac9', '#dedccf'],
+    'latte': ['#e6e9ef', '#4c4f69', '#5c5f77', '#eff1f5', '#dbdfe5', '#dfdbed', '#6d27c3', '#d2d6df', '#c3c7d2', '#6a6e8b', '#812fe6', '#ccd0da'],
+    'solarized': ['#f9f2df', '#38525a', '#51666d', '#fdf6e3', '#ede8d5', '#f6efdc', '#015f98', '#dddbcb', '#cdcfc3', '#547884', '#0069a7', '#eee8d5'],
   };
   const TOKENS = ['bg', 'fg', 'mut', 'card', 'sec', 'acc', 'accFg', 'bd', 'input', 'ring', 'brand', 'brandSoft'];
   const SCHEMES = Object.fromEntries(Object.entries(RAW).map(([k, v]) =>
@@ -87,7 +87,7 @@
   };
   const DEFAULT_SCHEME = 'rr-dark';
 
-  const schemeKind  = k => (LIGHT_SCHEMES.has(k) ? 'light' : 'dark');
+  const schemeKind = k => (LIGHT_SCHEMES.has(k) ? 'light' : 'dark');
   const schemeLabel = k => LABEL_OVERRIDES[k] ||
     k.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
   const luminance = hex => {                       // relative luminance of #rgb / #rrggbb
@@ -130,28 +130,28 @@
   const KNOWN_FORMATS = ['mp3', 'm4b', 'm4a', 'flac', 'ogg'];
   const FORMATS = [...KNOWN_FORMATS.map(f => [f, f.toUpperCase()]), ['other', 'Other']];
   const BITRATES = [ // [key, label, test(kbps)] — 0 means not stated / "??"
-    ['gt128',   'above 128 kbps', k => k > 128],
-    ['128',     '128 kbps',       k => k === 128],
-    ['mid',     '65–127 kbps',    k => k > 64 && k < 128],
-    ['64',      '64 kbps',        k => k === 64],
-    ['lt64',    'below 64 kbps',  k => k > 0 && k < 64],
-    ['unknown', 'unknown',        k => !k],
+    ['gt128', 'above 128 kbps', k => k > 128],
+    ['128', '128 kbps', k => k === 128],
+    ['mid', '65–127 kbps', k => k > 64 && k < 128],
+    ['64', '64 kbps', k => k === 64],
+    ['lt64', 'below 64 kbps', k => k > 0 && k < 64],
+    ['unknown', 'unknown', k => !k],
   ];
   const BITRATE_TEST = Object.fromEntries(BITRATES.map(([k, , t]) => [k, t]));
 
   const NAV_LINKS = [
-    ['Login',   '/member/login',            'Login and share your audio books'],
+    ['Login', '/member/login', 'Login and share your audio books'],
     ['Request', '/forum/general-requests/', 'Request audio books'],
-    ['Forum',   '/forum/',                  'AudioBook Bay Forum'],
-    ['Donate',  '/member/donate.php',       'Donations'],
+    ['Forum', '/forum/', 'AudioBook Bay Forum'],
+    ['Donate', '/member/donate.php', 'Donations'],
   ];
 
-  const POST_LINK_SEL   = 'a[href*="audio-books"], .postTitle a, h2 a, h3 a';
-  const FILL_TARGET     = 24;  // keep at least this many visible cards while hybrid filters are on
+  const POST_LINK_SEL = 'a[href*="audio-books"], .postTitle a, h2 a, h3 a';
+  const FILL_TARGET = 24;  // keep at least this many visible cards while hybrid filters are on
   const MAX_EMPTY_PAGES = 3;   // consecutive pages that add nothing before we call it the end
   const MAX_BURST_PAGES = 20;   // explicit confirmation after this many fetched listing pages
-  const PAGE_GAP        = 800; // pause after every script-generated ABB request completes
-  const COLOPHON_KEY    = kind => `colophon:scheme-${kind}`;
+  const PAGE_GAP = 800; // pause after every script-generated ABB request completes
+  const COLOPHON_KEY = kind => `colophon:scheme-${kind}`;
   const ICON_SEARCH = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
     + 'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
     + '<circle cx="11" cy="11" r="7.5"/><path d="m20 20-4.2-4.2"/></svg>';
@@ -177,7 +177,7 @@
       catch { /* storage unavailable */ }
     },
   });
-  const local   = storage(() => localStorage);              // shared with Colophon
+  const local = storage(() => localStorage);              // shared with Colophon
   const session = storage(() => sessionStorage, 'abb-hyb-'); // hybrid filters between pages
   // Keep the existing JSON-string interface used by loadPresets/savePresets.
   const PRESET_KEY = 'abb-presets-list';
@@ -211,11 +211,11 @@
   /* =====================================================================
      4. Page context
      ===================================================================== */
-  const isBook   = /^\/abss\//.test(location.pathname);
-  const isForum  = /^\/forum(\/|$)/.test(location.pathname);
+  const isBook = /^\/abss\//.test(location.pathname);
+  const isForum = /^\/forum(\/|$)/.test(location.pathname);
   const isSearch = new URLSearchParams(location.search).has('s');
-  const urlCat   = (location.pathname.match(/^\/audio-books\/type\/([^/]+)/) || [])[1] || '';
-  const urlLang  = (location.pathname.match(/^\/audio-books\/tag\/([^/]+)/)  || [])[1] || '';
+  const urlCat = (location.pathname.match(/^\/audio-books\/type\/([^/]+)/) || [])[1] || '';
+  const urlLang = (location.pathname.match(/^\/audio-books\/tag\/([^/]+)/) || [])[1] || '';
 
 
   /* =====================================================================
@@ -912,6 +912,200 @@
     /* ---- any other page (login, forum, …): colours only ---- */
     body.abb-page a { color: var(--brand); }
 
+    /* =====================================================================
+       RESPONSIVE — tier tokens, filter drawer, page layouts
+       Authored with @media rather than @container on purpose: giving #abb-root
+       container-type inline-size also applies contain layout, which turns it
+       into the containing block for position:fixed descendants and would pin the
+       drawer inside the page instead of the viewport. With the viewport meta
+       injected above, viewport units and the container measure the same thing here.
+       ===================================================================== */
+
+    /* Desktop defaults. The phone tier overrides these once, so individual rules
+       read var(--abb-tap) instead of repeating 44px fifteen times. */
+    #abb-root {
+      --abb-ctl-h: 32px;
+      --abb-tap: 0px;            /* 0 = don't force a minimum: desktop keeps its compact bar */
+      --abb-input-fs: 13px;
+    }
+
+    /* ---- filter drawer: built by initListMode, appended to #abb-root. Its own children are
+       position:fixed, and nothing between them and the viewport has transform/filter/contain,
+       so they still size against the viewport rather than the 1240px column. ---- */
+    .abb-sheet-wrap { display: none; }
+    .abb-filters-btn { display: none; }
+    .abb-filters { display: contents; }   /* desktop: the wrapper is transparent to the flex bar */
+    body.abb-sheet-open { overflow: hidden; }
+
+    .abb-sheet-wrap.is-open { display: block; }
+    .abb-sheet-backdrop {
+      position: fixed; inset: 0; z-index: 390;
+      background: rgba(0, 0, 0, .55);
+    }
+    .abb-sheet {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 400;
+      display: flex; flex-direction: column;
+      max-height: 88dvh;
+      background: var(--background);
+      border: 1px solid var(--border); border-bottom: 0;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, .45);
+      padding-bottom: env(safe-area-inset-bottom);
+      color: var(--foreground);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+    }
+    .abb-sheet-head {
+      display: flex; align-items: center; gap: 10px; flex: none;
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+    }
+    .abb-sheet-head h2 { flex: 1; margin: 0; font-size: 15px; font-weight: 700; }
+    .abb-sheet-body {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+      display: flex; flex-direction: column; gap: 10px; padding: 12px 14px;
+    }
+    .abb-sheet-foot {
+      display: flex; gap: 8px; flex: none;
+      padding: 10px 14px; border-top: 1px solid var(--border); background: var(--background);
+    }
+    .abb-sheet-foot .abb-btn { flex: 1 1 0; width: auto; justify-content: center; height: 44px; }
+    #abb-root .abb-sheet-foot .abb-btn { color: var(--foreground) !important; }
+
+    /* Inside the sheet the popovers become stacked accordion sections: no absolute
+       positioning, no 380px width, no nested scroller competing with the sheet body. */
+    .abb-sheet .abb-multi { width: 100%; }
+    .abb-sheet .abb-multi > summary { width: 100%; min-width: 0; height: 44px; }
+    .abb-sheet .abb-multi-panel {
+      position: static; width: auto; max-width: none; max-height: none; overflow: visible;
+      margin: 6px 0 0; padding: 8px;
+      background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: none;
+    }
+    .abb-sheet .abb-multi-group { grid-template-columns: 1fr; }
+    .abb-sheet .abb-multi-list label, .abb-sheet .abb-multi-mode { min-height: 44px; align-items: center; font-size: 14px; }
+    .abb-sheet .abb-multi input[type="checkbox"], .abb-sheet .abb-multi input[type="radio"] { width: 20px; height: 20px; }
+    .abb-sheet select, .abb-sheet .abb-input { width: 100%; min-width: 0; }
+    .abb-sheet .abb-switch { min-height: 44px; font-size: 14px; }
+    .abb-sheet .abb-switch input { width: 20px; height: 20px; }
+    .abb-sheet .abb-preset-list { max-height: none; }
+    .abb-sheet .abb-date .abb-multi-panel { width: auto; }
+    .abb-sheet .abb-presets .abb-multi-panel { width: auto; }
+
+    /* ---- tablet: reclaim the gutters, collapse the two-column layouts ---- */
+    @media (max-width: 720px) {
+      #abb-root { padding: 14px 12px 48px; }
+      .abb-header { padding: 10px 12px; margin-bottom: 12px; }
+      .abb-multi > summary { min-width: 150px; }
+      .abb-presets > summary { min-width: 110px; }
+      .abb-header.abb-search-open .abb-search .abb-input { width: min(220px, 52vw); }
+
+      body.abb-book .post, body.abb-book .commentZone, .abb-page-card { padding: 16px !important; }
+      body.abb-book .postTitle h1 { font-size: 19px; }
+      /* one column: a 250px cover leaves ~100px for the description on a phone */
+      body.abb-book .postContent { grid-template-columns: 1fr !important; }
+      body.abb-book .postContent > .center, body.abb-book .postContent > .abb-desc { grid-column: 1; }
+      body.abb-book #commentform input[type="text"] { width: 100%; max-width: 320px; }
+
+      .abb-forum-body table.abb-two-col { grid-template-columns: 1fr !important; }
+      .abb-forum-body td.abb-main { order: -1; }        /* content before the nav box */
+      .abb-forum-body .abb-main table table td:first-child { width: auto; white-space: normal; }
+
+      .abb-wallets { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+    }
+
+    /* ---- phone: the filter bar becomes a drawer ---- */
+    @media (max-width: 480px) {
+      #abb-root {
+        --abb-ctl-h: 44px;
+        --abb-tap: 44px;
+        --abb-input-fs: 16px;      /* Safari auto-zooms any focused input under 16px */
+        padding: 10px max(10px, env(safe-area-inset-left)) 44px max(10px, env(safe-area-inset-right));
+      }
+      .abb-input, #abb-root select, .abb-page-card input, .abb-page-card textarea, .abb-page-card select,
+      .abb-forum-body input, .abb-forum-body textarea, .abb-forum-body select,
+      body.abb-book #commentform input[type="text"], body.abb-book #commentform textarea {
+        font-size: var(--abb-input-fs) !important;
+      }
+      .abb-btn, .abb-input, .abb-multi > summary, .abb-chip-check, .abb-dl, .abb-nav > a,
+      .abb-adv-section > summary, .abb-trackers > summary, .abb-forum-tools .abb-btn,
+      .abb-forum-body input[type="submit"], .abb-forum-body input[type="button"], .abb-forum-body button,
+      body.abb-book #commentform input[type="submit"] {
+        min-height: var(--abb-tap);
+        touch-action: manipulation;
+      }
+      .abb-btn { height: auto; }
+      .abb-icon { width: 44px; }
+
+      /* the bug this whole block exists for: the bar now holds one compact row (search, Filters,
+         count) instead of eleven wrapped controls, so pinning it costs ~13% of the screen, not 50% */
+      .abb-toolbar {
+        backdrop-filter: none;
+        padding: 8px; gap: 8px; margin: 8px 0 12px;
+      }
+      .abb-toolbar > .abb-input[type="search"] { flex: 1 1 120px; min-width: 0; }
+      .abb-count { flex: 1 1 100%; margin-left: 0; }
+
+      .abb-filters-btn { display: inline-flex; flex: none; }
+      .abb-filters { display: none; }              /* until JS relocates it into the sheet */
+      .abb-filters.is-in-sheet { display: flex; flex-direction: column; gap: 10px; }
+
+      .abb-header { gap: 6px; padding: 8px 10px; }
+      .abb-header h1 { font-size: 16px; }
+      .abb-nav { order: 3; flex: 1 1 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .abb-nav > a { white-space: nowrap; display: inline-flex; align-items: center; }
+      .abb-search { margin: 0; }
+      .abb-header.abb-search-open .abb-search .abb-input { width: min(200px, 44vw); }
+      .abb-pop, .abb-theme-pop { width: min(340px, calc(100vw - 20px)); max-height: 70dvh; }
+      .abb-swatches { grid-template-columns: 1fr; }
+      .abb-swatch { min-height: 40px; font-size: 13px; }
+
+      .abb-multi-panel { max-height: 65dvh; }
+      .abb-multi-list label { min-height: 44px; align-items: center; }
+      .abb-preset-upd, .abb-preset-del { width: 40px; }
+
+      /* download pills are the primary action on a book page */
+      .abb-dl { font-size: 14px; }
+      body.abb-book .postInfo a { min-height: 36px; display: inline-flex; align-items: center; line-height: 1.4; }
+      body.abb-book .abb-torrent td { padding: 6px 8px; }
+      body.abb-book .abb-torrent td:first-child:not([colspan]) { white-space: normal; }
+      body.abb-book .commentList > li { flex-wrap: wrap; }
+
+      .abb-forum-tools { justify-content: flex-start; }
+      .abb-forum-tools .abb-forum-search { flex: 1 1 100%; }
+      .abb-forum-tools .abb-forum-search-pop {
+        width: min(440px, calc(100vw - 20px)); flex-wrap: wrap;
+      }
+      .abb-forum-tools .abb-forum-search-pop .abb-input { flex: 1 1 100%; height: 44px; }
+      .abb-forum-body .abb-topic-nav { margin-left: 0; }
+      .abb-forum-body .abb-crumbs { gap: 4px 10px; }
+    }
+
+    /* ---- touch: hover styling sticks to the last-tapped element, so gate it ---- */
+    @media (hover: none) {
+      .abb-card:hover { background: var(--card); border-color: var(--border); }
+      .abb-title:hover { color: inherit; }
+      .abb-btn:hover { background: var(--secondary); }
+      #abb-root .abb-btn:hover { color: var(--foreground) !important; }
+      .abb-chip-check:hover { border-color: var(--border); }
+      .abb-multi-list label:hover { background: transparent; }
+      .abb-swatch:hover { border-color: var(--border); }
+      .abb-nav > a:hover { background: transparent; color: var(--muted-foreground); }
+      .abb-adv-section > summary:hover, .abb-trackers > summary:hover { color: var(--foreground); }
+      .abb-preset-go:hover { background: transparent; border-color: transparent; }
+      .abb-adv-search ul.columns label:hover { background: transparent; }
+      body.abb-book .postInfo a:hover { background: var(--card); }
+      /* the exclude toggle only appears on :hover — on touch it must simply be visible */
+      #abb-root .abb-cat-ex { opacity: 1; width: 30px; height: 30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .abb-card, .abb-toggle, .abb-swatch, .abb-caret, .abb-search .abb-input, .abb-adv { transition: none !important; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .abb-toolbar { background: var(--background); backdrop-filter: none; }
+      .abb-sheet-backdrop { background: rgba(0, 0, 0, .85); }
+    }
+
    `;
 
   // Injected at document-start so the first paint is already themed. Our own <style> element
@@ -921,6 +1115,29 @@
   styleEl.textContent = CSS;
   (document.head || document.documentElement).appendChild(styleEl);
   document.documentElement.classList.add('abb-boot');
+
+  /* ---- Viewport (document-start) ----
+     ABB ships a 2012 SMF theme with no viewport meta, so phones lay the page out at a ~980px
+     virtual viewport and scale it down. Every breakpoint in the responsive block below would then
+     be measured against 980px instead of the real device width, and the existing
+     `max-width: calc(100vw - 32px)` popover clamps would resolve to ~948px — i.e. no-ops.
+     Deliberately no maximum-scale / user-scalable=no: blocking pinch-zoom fails WCAG 1.4.4. */
+  const VIEWPORT = 'width=device-width, initial-scale=1, viewport-fit=cover';
+  const ensureViewportMeta = () => {
+    const host = document.head || document.documentElement;
+    if (!host) return false;
+    const tag = document.querySelector('meta[name="viewport"]');
+    if (tag) { tag.content = VIEWPORT; return true; }
+    const meta = document.createElement('meta');
+    meta.name = 'viewport';
+    meta.content = VIEWPORT;
+    host.appendChild(meta);
+    return true;
+  };
+  if (!ensureViewportMeta()) {
+    const vpObserver = new MutationObserver(() => { if (ensureViewportMeta()) vpObserver.disconnect(); });
+    vpObserver.observe(document.documentElement, { childList: true });
+  }
 
   /* =====================================================================
      7. Parsing & detail helpers
@@ -956,9 +1173,9 @@
 
   /* --- cache: hits are permanent, misses expire, transient failures are never cached --- */
   const GR_CACHE_KEY = 'abb-gr-cache-v4'; // v4 adds Goodreads' canonical title
-  const GR_MISS_TTL  = 24 * 3600 * 1000;
+  const GR_MISS_TTL = 24 * 3600 * 1000;
   const GR_GAP = 800; // minimum pause between resolver requests
-  const GR_BACKOFF   = [20, 45, 90, 180]; // seconds, per consecutive block
+  const GR_BACKOFF = [20, 45, 90, 180]; // seconds, per consecutive block
   const grCache = GM_getValue(GR_CACHE_KEY, {}); // key → { url: string|null, t: ms }
 
   let grSaveTimer = 0;
@@ -995,10 +1212,12 @@
     constructor(msg, { blocked = false, backoff = 0 } = {}) { super(msg); this.blocked = blocked; this.backoff = backoff; }
   }
   const gmFetch = (url, headers = { Accept: 'application/json' }) => new Promise((resolve, reject) =>
-    GM_xmlhttpRequest({ method: 'GET', url, timeout: 20000, headers,
+    GM_xmlhttpRequest({
+      method: 'GET', url, timeout: 20000, headers,
       onload: resolve,
-      onerror:   () => reject(new GrTransient('network error', { backoff: 5000 })),
-      ontimeout: () => reject(new GrTransient('timeout',       { backoff: 5000 })) }));
+      onerror: () => reject(new GrTransient('network error', { backoff: 5000 })),
+      ontimeout: () => reject(new GrTransient('timeout', { backoff: 5000 }))
+    }));
 
   // Series / volume number in a title: "Book 2", "Book Two", "Vol. 3", "Part 4", "(Catalina #1)". 0 if none.
   const NUM_WORDS = Object.fromEntries('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'
@@ -1010,7 +1229,7 @@
   }
 
   // Study guides, summaries and the like: Goodreads lists them as books, often above the novel itself
-  const GR_JUNK_TITLE  = /\b(study guide|summary|summaries|summar(?:y|ies) (?:&|and) analysis|workbook|conversation starters|key takeaways|sidekick|cliff'?s ?notes|sparknotes)\b|^analysis of\b/i;
+  const GR_JUNK_TITLE = /\b(study guide|summary|summaries|summar(?:y|ies) (?:&|and) analysis|workbook|conversation starters|key takeaways|sidekick|cliff'?s ?notes|sparknotes)\b|^analysis of\b/i;
   const GR_JUNK_AUTHOR = /\b(supersummary|sparknotes|bookrags|instaread|blinkist|cliffsnotes|gradesaver|litcharts|bright summaries|worth books|summary|summaries|readtrepreneur|book ?habits|swift ?reads)\b/i;
   const isStudyGuide = (title, author) => GR_JUNK_TITLE.test(title || '') || GR_JUNK_AUTHOR.test(author || '');
 
@@ -1088,7 +1307,7 @@
   async function goodreadsLookup(q, ctx = {}) {
     const r = await gmFetch('https://www.goodreads.com/book/auto_complete?format=json&q=' + encodeURIComponent(q));
     if (r.status === 429 || r.status === 403) throw new GrTransient('blocked ' + r.status, { blocked: true });
-    if (r.status !== 200)                     throw new GrTransient('http ' + r.status, { backoff: 10000 });
+    if (r.status !== 200) throw new GrTransient('http ' + r.status, { backoff: 10000 });
     let list;
     try { list = JSON.parse(r.responseText); } catch { throw new GrTransient('not JSON (bot check?)', { blocked: true }); }
     if (!Array.isArray(list)) throw new GrTransient('unexpected JSON', { backoff: 10000 });
@@ -1138,14 +1357,14 @@
     if (!info.title || isStudyGuide(info.title, info.author)) return false;
     if (latinShare(abbTitle) >= 0.7 && latinShare(info.title) < 0.7) return false;   // different script
     const n1 = seriesNum(abbTitle),
-          n2 = seriesNum(info.series) || seriesNum(info.title);
+      n2 = seriesNum(info.series) || seriesNum(info.title);
     if (n1 && n2 && n1 !== n2) return false;                                           // "Book 2" must never become "Book One"
     const a = normT(abbTitle);
     const words = normT(info.title).split(' ').filter(w => w.length > 2);
     const hits = words.filter(w => a.includes(w)).length;
     const surname = normT(info.author).split(' ').pop();
     return (words.length > 0 && hits / words.length >= 0.6) ||
-           (surname.length > 2 && a.includes(surname) && hits >= 1);
+      (surname.length > 2 && a.includes(surname) && hits >= 1);
   }
 
   // Evict cached hits the older ranking got wrong — study guides, and editions whose series number
@@ -1263,12 +1482,12 @@
   }
   // Toolbar filter options. c = card.dataset (gr: pending | ok | miss)
   const GR_FILTERS = [
-    ['r45',  '★ 4.5 and up',          c => c.gr === 'ok' && +c.grRating >= 4.5],
-    ['r40',  '★ 4.0 and up',          c => c.gr === 'ok' && +c.grRating >= 4.0],
-    ['r35',  '★ 3.5 and up',          c => c.gr === 'ok' && +c.grRating >= 3.5],
-    ['n1k',  '1k+ ratings',           c => c.gr === 'ok' && +c.grCount >= 1000],
-    ['n10k', '10k+ ratings',          c => c.gr === 'ok' && +c.grCount >= 10000],
-    ['new',  'Under 100 ratings',     c => c.gr === 'ok' && +c.grCount < 100],
+    ['r45', '★ 4.5 and up', c => c.gr === 'ok' && +c.grRating >= 4.5],
+    ['r40', '★ 4.0 and up', c => c.gr === 'ok' && +c.grRating >= 4.0],
+    ['r35', '★ 3.5 and up', c => c.gr === 'ok' && +c.grRating >= 3.5],
+    ['n1k', '1k+ ratings', c => c.gr === 'ok' && +c.grCount >= 1000],
+    ['n10k', '10k+ ratings', c => c.gr === 'ok' && +c.grCount >= 10000],
+    ['new', 'Under 100 ratings', c => c.gr === 'ok' && +c.grCount < 100],
     ['miss', 'Not found', c => c.gr === 'miss'],
   ];
   const GR_TEST = Object.fromEntries(GR_FILTERS.map(([k, , t]) => [k, t]));
@@ -1312,7 +1531,7 @@
 
   // "12 Sep 2026" (the Posted: value) → local-midnight timestamp; 0 if absent or unparseable
   const MONTH_ABBR = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ');
-  const MONTH_IDX  = Object.fromEntries(MONTH_ABBR.map((m, i) => [m, i]));
+  const MONTH_IDX = Object.fromEntries(MONTH_ABBR.map((m, i) => [m, i]));
 
   // Torrent-info tables carry "Creation Date: Wed, 24 Jun 2026 01:08:57 +0200" and the site's search can be
   // confined to that table (tt=3), so searching the phrase "jun 2026" returns one month's uploads directly.
@@ -1327,7 +1546,7 @@
   function monthsBetween(lo, hi) {
     const out = [], end = new Date(hi || Date.now()), start = new Date(lo || new Date(2008, 0, 1));
     for (let y = end.getFullYear(), m = end.getMonth();
-         y > start.getFullYear() || (y === start.getFullYear() && m >= start.getMonth()); ) {
+      y > start.getFullYear() || (y === start.getFullYear() && m >= start.getMonth());) {
       out.push({ y, m });
       if (--m < 0) { m = 11; y--; }
     }
@@ -1354,7 +1573,7 @@
       format: grab(/Format:\s*([A-Za-z0-9]+)/i).toLowerCase(),
       bitrate: grab(/Bitrate:\s*([0-9]+\s*[KkMm]?bps|\?+)/i),
       kbps: (m => m ? Math.round(parseFloat(m[1]) * (/m/i.test(m[2]) ? 1000 : 1)) : 0)
-            (grab(/Bitrate:\s*([0-9.]+\s*[KkMm]?bps)/i).match(/([0-9.]+)\s*([KkMm]?)/)),
+        (grab(/Bitrate:\s*([0-9.]+\s*[KkMm]?bps)/i).match(/([0-9.]+)\s*([KkMm]?)/)),
       size: grab(/File Size:\s*([0-9.]+\s*[KMGTP]?i?[Bb])/),
       mb: sizeMb(grab(/File Size:\s*([0-9.]+\s*[KMGT])/i)),
       language: grab(/Language:\s*([A-Za-z&'\- ]+?)(?:\s*Keywords|$)/i).trim(),
@@ -1451,7 +1670,7 @@
   // Site search URL in the site's own form: lowercase, + for spaces. tt=1 = titles only.
   const searchUrl = (q, tt) =>
     `/?s=${encodeURIComponent(q.trim().toLowerCase()).replace(/%20/g, '+')}${tt ? `&tt=${tt}` : ''}`;
-  const AUTHOR_TT   = 1;   // titles are "Title - Author", so a title-only search is precise
+  const AUTHOR_TT = 1;   // titles are "Title - Author", so a title-only search is precise
   const NARRATOR_TT = 0;   // narrators aren't in titles — search everything (as the site's own link does)
   // "Name, Name" as clickable site searches
   function nameLinks(names, tt, newTab) {
@@ -1475,10 +1694,10 @@
     const chips = [];
     const chipFor = label => ((full ? label in CHIP_LABEL : COMPACT_CHIPS.has(label)) ? CHIP_LABEL[label] : null);
 
-    const written   = [...source.querySelectorAll('a .author')].map(s => strip(s.textContent));
+    const written = [...source.querySelectorAll('a .author')].map(s => strip(s.textContent));
     const narrators = [...source.querySelectorAll('a .narrator')].map(s => strip(s.textContent));
-    if (written.length)   chips.push(['✍ Written by', nameLinks(written, AUTHOR_TT, newTab)]);
-    if (narrators.length) chips.push(['🎙 Read by',    nameLinks(narrators, NARRATOR_TT, newTab)]);
+    if (written.length) chips.push(['✍ Written by', nameLinks(written, AUTHOR_TT, newTab)]);
+    if (narrators.length) chips.push(['🎙 Read by', nameLinks(narrators, NARRATOR_TT, newTab)]);
     const abr = source.querySelector('.is_abridged')?.textContent.trim();
     if (full && abr) chips.push(['📖 ' + abr[0].toUpperCase() + abr.slice(1).toLowerCase(), '']);
 
@@ -1495,8 +1714,8 @@
       const L = lines[i], key = `${L.pi}:${L.si}`;
       // Credit/spec lines already shown as badges or chips
       if (/^(written|read)\s+by\b/i.test(L.text) || /^(format|bitrate)\s*:/i.test(L.text) ||
-          /^(un)?abridged$/i.test(L.text) ||
-          (/^(by|narrated by)\b\s*:?/i.test(L.text) && L.text.length < 100)) {
+        /^(un)?abridged$/i.test(L.text) ||
+        (/^(by|narrated by)\b\s*:?/i.test(L.text) && L.text.length < 100)) {
         drop.add(key);
         continue;
       }
@@ -1676,7 +1895,7 @@
     });
 
     // A rejected request must not poison all later queued requests.
-    abbFetchTail = task.catch(() => {});
+    abbFetchTail = task.catch(() => { });
     return task;
   }
 
@@ -1688,7 +1907,7 @@
     try {
       const r = await gmFetch(e.url, { Accept: 'text/html' });
       const m = r.responseText.match(/First published\s+([A-Z][a-z]+ \d{1,2}, \d{4})/) ||
-                r.responseText.match(/Published\s+([A-Z][a-z]+ \d{1,2}, \d{4})/);
+        r.responseText.match(/Published\s+([A-Z][a-z]+ \d{1,2}, \d{4})/);
       e.pub = m ? m[1] : '';
     } catch { return ''; }        // transient: leave undefined so it's retried next time
     saveGrCache();
@@ -1792,6 +2011,8 @@
     const toolbar = el('div', 'abb-toolbar');
     toolbar.innerHTML = `
       <input class="abb-input" type="search" id="abb-q" placeholder="Filter loaded titles… (Enter = site search)">
+      <button type="button" class="abb-btn abb-filters-btn" id="abb-filters-btn" aria-expanded="false">Filters</button>
+      <div class="abb-filters" id="abb-filters">
       <details class="abb-multi" id="abb-cat">
         <summary class="abb-input">Category · any</summary>
         <div class="abb-multi-panel">
@@ -1838,24 +2059,26 @@
       </details>
       <label class="abb-switch"><input type="checkbox" id="abb-inf"> ∞ Scroll</label>
       <label class="abb-switch"><input type="checkbox" id="abb-grt"> Goodreads titles</label>
+      </div>
       <span class="abb-count"></span>`;
     const grid = el('div');
     grid.id = 'abb-grid';
     const statusEl = el('div', 'abb-status');
     const sentinel = el('div', 'abb-sentinel');
-    root.append(buildHeader(), toolbar, grid, statusEl, sentinel);
+    const header = buildHeader();
+    root.append(header, toolbar, grid, statusEl, sentinel);
     document.body.appendChild(root);
 
     const $ = s => root.querySelector(s);
     const qInput = $('#abb-q'), langSel = $('#abb-lang'), fmtSel = $('#abb-fmt'), bitSel = $('#abb-bit'),
-          grSel = $('#abb-gr'), sortSel = $('#abb-sort'), infChk = $('#abb-inf'), grtChk = $('#abb-grt'),
-          countEl = $('.abb-count');
+      grSel = $('#abb-gr'), sortSel = $('#abb-sort'), infChk = $('#abb-inf'), grtChk = $('#abb-grt'),
+      countEl = $('.abb-count');
 
 
     /* --- Hybrid (client-side) filters: ride along in sessionStorage between pages --- */
     const hyb = {
       lang: urlLang ? '' : (session.get('lang') || ''),
-      cats:   (session.get('cat')   || '').split(',').filter(Boolean),
+      cats: (session.get('cat') || '').split(',').filter(Boolean),
       exCats: (session.get('catEx') || '').split(',').filter(Boolean),
       date: (() => { try { return JSON.parse(session.get('date') || '{}'); } catch { return {}; } })(),
     };
@@ -1872,7 +2095,7 @@
     // block). Such a filter only makes sense on its month-search page: arriving anywhere else with
     // one in session, drop it rather than start a thousand-page crawl. Conversely a hand-typed
     // /?s="may 2012"&tt=3 adopts that month as the filter.
-    const curSearch  = new URLSearchParams(location.search).get('s') || '';
+    const curSearch = new URLSearchParams(location.search).get('s') || '';
     const dateSearch = isSearch ? parseDateSearch(curSearch) : null;            // { y, m, rest } on a month-search page
     const dateViaSearch = () => dateActive() && !['today', '7d'].includes(hyb.date.preset);
     if (dateViaSearch() && !dateSearch) { hyb.date = {}; session.set('date', ''); }
@@ -1915,7 +2138,7 @@
     grSel.addEventListener('change', localFilter);
     // Anything that needs Goodreads data for cards the reader hasn't reached: a GR filter or a GR sort
     function sortsByGoodreads() { return /^(rating|count)$/.test(sortSel.value); }
-    function wantsGoodreads()   { return grSel.value !== 'any' || sortsByGoodreads(); }
+    function wantsGoodreads() { return grSel.value !== 'any' || sortsByGoodreads(); }
     function pendingGoodreads() { return grid.querySelectorAll('.abb-card[data-gr="pending"]').length; }
     function kickPendingGoodreads() {
       grid.querySelectorAll('.abb-card[data-gr="pending"] .abb-gr').forEach(a => a._grKick?.(false));
@@ -1932,7 +2155,7 @@
     /* --- Category: multi-select panel, always client-side. Each row is include (checkbox) or exclude
            (the "−" toggle): "Sci-Fi or Thriller, but nothing that is also Fantasy". --- */
     const catBox = $('#abb-cat'), catSummary = catBox.querySelector('summary'),
-          catList = catBox.querySelector('.abb-multi-list'), catAllChk = $('#abb-cat-all');
+      catList = catBox.querySelector('.abb-multi-list'), catAllChk = $('#abb-cat-all');
     catList.innerHTML = `<div class="abb-multi-group">` +
       CATEGORIES.map(([n, s]) => `<label><input type="checkbox" value="${esc(s)}" data-name="${esc(n)}"> <span>${esc(n)}</span>` +
         `<button type="button" class="abb-cat-ex" title="Exclude ${esc(n)}" aria-label="Exclude ${esc(n)}">−</button></label>`).join('') +
@@ -1993,8 +2216,8 @@
            served by the site's search on the torrent creation date ("sep 2026", tt=3), one month per
            search, newest first — see parseDateSearch. State rides in session like categories. --- */
     const dateBox = $('#abb-date'), dateSummary = dateBox.querySelector('summary'),
-          dateRadios = [...dateBox.querySelectorAll('input[type="radio"]')],
-          dateFrom = $('#abb-date-from'), dateTo = $('#abb-date-to');
+      dateRadios = [...dateBox.querySelectorAll('input[type="radio"]')],
+      dateFrom = $('#abb-date-from'), dateTo = $('#abb-date-to');
     const DAY = 86_400_000, DATE_PRESETS = { today: 0, '7d': 7 };
     const startOfDay = ms => { const x = new Date(ms); x.setHours(0, 0, 0, 0); return x.getTime(); };
     const fromISO = s => (s ? startOfDay(new Date(s + 'T00:00:00')) : 0);   // local midnight, not UTC
@@ -2041,11 +2264,11 @@
     function updateDateSummary() {
       const { preset, from, to } = hyb.date;
       dateSummary.textContent =
-        !dateActive()         ? 'Posted · any'
-        : preset !== 'custom' ? 'Posted · ' + dateRadios.find(r => r.value === preset).parentElement.textContent.trim().toLowerCase()
-        : from && to          ? `Posted · ${fmtDay(fromISO(from))} – ${fmtDay(fromISO(to))}`
-        : from                ? `Posted · since ${fmtDay(fromISO(from))}`
-        :                       `Posted · until ${fmtDay(fromISO(to))}`;
+        !dateActive() ? 'Posted · any'
+          : preset !== 'custom' ? 'Posted · ' + dateRadios.find(r => r.value === preset).parentElement.textContent.trim().toLowerCase()
+            : from && to ? `Posted · ${fmtDay(fromISO(from))} – ${fmtDay(fromISO(to))}`
+              : from ? `Posted · since ${fmtDay(fromISO(from))}`
+                : `Posted · until ${fmtDay(fromISO(to))}`;
     }
     const onDateChange = () => {
       hyb.date = { preset: dateRadios.find(r => r.checked)?.value || 'any', from: dateFrom.value, to: dateTo.value };
@@ -2125,17 +2348,17 @@
     const SORTS = [
       ['posted', 'Sort · newest first'],
       ['rating', 'Sort · Goodreads rating'],
-      ['count',  'Sort · most rated'],
-      ['size',   'Sort · largest file'],
-      ['title',  'Sort · title A–Z'],
+      ['count', 'Sort · most rated'],
+      ['size', 'Sort · largest file'],
+      ['title', 'Sort · title A–Z'],
     ];
     const displayedTitle = c => (grtChk.checked && c.dataset.grSure === '1' ? c.dataset.grTitle : c.dataset.abbTitle) || '';
     const SORT_KEY = {                     // smaller sorts first; unresolved GR data sinks to the bottom
       posted: c => +c.dataset.order,
       rating: c => -(+c.dataset.grRating || 0),
-      count:  c => -(+c.dataset.grCount  || 0),
-      size:   c => -(+c.dataset.mb || 0),
-      title:  c => displayedTitle(c).toLowerCase().replace(/^(the|an?)\s+/, ''),
+      count: c => -(+c.dataset.grCount || 0),
+      size: c => -(+c.dataset.mb || 0),
+      title: c => displayedTitle(c).toLowerCase().replace(/^(the|an?)\s+/, ''),
     };
     sortSel.replaceChildren(...SORTS.map(([k, l]) => new Option(l, k)));
     sortSel.value = SORTS.some(([k]) => k === settings.sort) ? settings.sort : 'posted';
@@ -2159,8 +2382,8 @@
            writes the hybrid parts into session, parks the client-only parts (format, bitrate, Goodreads,
            text) in a one-shot session key, and navigates to whichever page the set needs. --- */
     const presetBox = $('#abb-presets'), presetSummary = presetBox.querySelector('summary'),
-          presetList = presetBox.querySelector('.abb-preset-list'),
-          presetName = $('#abb-preset-name'), presetSave = $('#abb-preset-save');
+      presetList = presetBox.querySelector('.abb-preset-list'),
+      presetName = $('#abb-preset-name'), presetSave = $('#abb-preset-save');
     const loadPresets = () => { try { const v = JSON.parse(presetStore.get('list') || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
     const savePresets = list => presetStore.set('list', list.length ? JSON.stringify(list) : '');
     const snapshot = () => ({
@@ -2171,8 +2394,8 @@
     const describe = p => {
       const bits = [];
       if (p.cats?.length) bits.push(p.cats.map(catName).join(p.all ? ' + ' : ', '));
-      if (p.ex?.length)   bits.push('− ' + p.ex.map(catName).join(', '));
-      if (p.lang)         bits.push(p.lang[0].toUpperCase() + p.lang.slice(1));
+      if (p.ex?.length) bits.push('− ' + p.ex.map(catName).join(', '));
+      if (p.lang) bits.push(p.lang[0].toUpperCase() + p.lang.slice(1));
       [fmtSel, bitSel, grSel].forEach((sel, i) => {
         const v = p[['fmt', 'bit', 'gr'][i]], o = [...sel.options].find(o => o.value === v);
         if (o && v !== 'any') bits.push(o.text);
@@ -2194,8 +2417,8 @@
       setting('sort', p.sort || 'posted');
       hyb.date = p.date || {};
       goTo(dateViaSearch() ? dateSearchUrl(dateMonths()[0], '')
-         : p.lang          ? `/audio-books/tag/${p.lang}/`
-         :                   '/');
+        : p.lang ? `/audio-books/tag/${p.lang}/`
+          : '/');
     }
     function renderPresets() {
       const list = loadPresets();
@@ -2368,6 +2591,7 @@
       countEl.textContent = `${visible} shown / ${cards.length} total`;
       const pending = wantsGoodreads() ? pendingGoodreads() : 0;
       if (pending) countEl.textContent += ` · ${pending} awaiting Goodreads`;
+      updateFilterBadge(visible);
     }
 
     /* --- Infinite scroll --- */
@@ -2510,17 +2734,144 @@
 
       statusEl.textContent =
         !infChk.checked ? 'Infinite scroll is off'
-        : cooling       ? 'Site is busy — please wait, then click here to retry'
-        : lastError     ? 'Load failed or paused — click to retry'
-        : burstPaused   ? `Checked ${checked} pages, ${found} matching — click to check up to ${MAX_BURST_PAGES} more`
-        : loading       ? `Loading… ${curLabel}page ${lastPage}, ${found} matching — click to pause`
-        : pastDateRange() ? '— No older posts in this date range —'
-        : !nextPage     ? (dateSearch
-                            ? '— End of results for this date range —'
-                            : '— End of results —')
-        : 'Scroll for more';
+          : cooling ? 'Site is busy — please wait, then click here to retry'
+            : lastError ? 'Load failed or paused — click to retry'
+              : burstPaused ? `Checked ${checked} pages, ${found} matching — click to check up to ${MAX_BURST_PAGES} more`
+                : loading ? `Loading… ${curLabel}page ${lastPage}, ${found} matching — click to pause`
+                  : pastDateRange() ? '— No older posts in this date range —'
+                    : !nextPage ? (dateSearch
+                      ? '— End of results for this date range —'
+                      : '— End of results —')
+                      : 'Scroll for more';
     }
 
+
+    /* --- Mobile filter drawer. The same controls, relocated rather than duplicated: on the phone
+           tier the .abb-filters wrapper moves into a bottom sheet so the bar above the grid stays one
+           row tall; above that tier display:contents puts every control straight back in the flex bar.
+           The sheet lives inside #abb-root so the $ handles above keep resolving. --- */
+    const filtersWrap = $('#abb-filters'), filtersBtn = $('#abb-filters-btn');
+    const sheetWrap = el('div', 'abb-sheet-wrap');
+    sheetWrap.innerHTML = `
+      <div class="abb-sheet-backdrop"></div>
+      <div class="abb-sheet" role="dialog" aria-modal="true" aria-labelledby="abb-sheet-title">
+        <div class="abb-sheet-head">
+          <h2 id="abb-sheet-title">Filters</h2>
+          <button type="button" class="abb-btn abb-icon abb-sheet-close" aria-label="Close filters">✕</button>
+        </div>
+        <div class="abb-sheet-body"></div>
+        <div class="abb-sheet-foot">
+          <button type="button" class="abb-btn abb-sheet-clear">Clear all</button>
+          <button type="button" class="abb-btn abb-multi-apply abb-sheet-apply">Show</button>
+        </div>
+      </div>`;
+    root.appendChild(sheetWrap);
+
+    const sheet = sheetWrap.querySelector('.abb-sheet'),
+      sheetBody = sheetWrap.querySelector('.abb-sheet-body'),
+      sheetClose = sheetWrap.querySelector('.abb-sheet-close'),
+      sheetApply = sheetWrap.querySelector('.abb-sheet-apply'),
+      sheetClear = sheetWrap.querySelector('.abb-sheet-clear');
+
+    const phoneTier = matchMedia('(max-width: 480px)');
+    const sheetIsOpen = () => sheetWrap.classList.contains('is-open');
+
+    // inert keeps Tab, clicks and screen readers out of the page behind the sheet.
+    const setBackgroundInert = on => {
+      const noInert = !('inert' in HTMLElement.prototype);
+      [header, toolbar, grid, statusEl, sentinel].forEach(n => {
+        n.inert = on;
+        if (noInert) n.setAttribute('aria-hidden', on ? 'true' : 'false');
+      });
+    };
+
+    let sheetReturnFocus = null;
+    function openSheet() {
+      if (sheetIsOpen()) return;
+      syncFiltersHome();
+      sheetReturnFocus = document.activeElement;
+      sheetWrap.classList.add('is-open');
+      document.body.classList.add('abb-sheet-open');
+      filtersBtn.setAttribute('aria-expanded', 'true');
+      setBackgroundInert(true);
+      sheetClose.focus();
+    }
+    function closeSheet() {
+      if (!sheetIsOpen()) return;
+      sheetWrap.classList.remove('is-open');
+      document.body.classList.remove('abb-sheet-open');
+      filtersBtn.setAttribute('aria-expanded', 'false');
+      setBackgroundInert(false);
+      if (sheetReturnFocus?.isConnected) sheetReturnFocus.focus();
+      sheetReturnFocus = null;
+    }
+
+    const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), '
+      + 'textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+    sheet.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const items = [...sheet.querySelectorAll(FOCUSABLE)].filter(n => n.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    filtersBtn.addEventListener('click', openSheet);
+    sheetClose.addEventListener('click', closeSheet);
+    sheetWrap.querySelector('.abb-sheet-backdrop').addEventListener('click', closeSheet);
+    // Capture phase so this sees an open <details> before dismissOnOutside closes it: Escape then
+    // collapses one section, and only a second press closes the sheet.
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || !sheetIsOpen()) return;
+      if (sheet.querySelector('details[open]')) return;
+      e.stopPropagation();
+      closeSheet();
+    }, { capture: true });
+
+    const activeFilterCount = () => [
+      hyb.cats.length || hyb.exCats.length, hyb.lang, dateActive(),
+      fmtSel.value !== 'any', bitSel.value !== 'any', grSel.value !== 'any', Boolean(qInput.value.trim()),
+    ].filter(Boolean).length;
+
+    // Filtering is live, so "Apply" is really "close" — its label carries the running result count.
+    function updateFilterBadge(visible = visibleCount()) {
+      const n = activeFilterCount();
+      filtersBtn.textContent = n ? `Filters · ${n}` : 'Filters';
+      filtersBtn.setAttribute('aria-label', n ? `Filters, ${n} active` : 'Filters');
+      sheetApply.textContent = `Show ${visible} ${visible === 1 ? 'title' : 'titles'}`;
+    }
+
+    function clearAllFilters() {
+      qInput.value = '';
+      fmtSel.value = 'any'; bitSel.value = 'any'; grSel.value = 'any';
+      hyb.cats = []; hyb.exCats = []; hyb.lang = ''; hyb.date = {};
+      catAllChk.checked = false;
+      clearHybridFilters();                       // otherwise the next page reloads these from session
+      if (!urlLang) langSel.value = 'any';        // on a tag archive the page itself is the language
+      dateRadios[0].checked = true; dateFrom.value = ''; dateTo.value = '';
+      syncCatBoxes(); updateCatSummary(); updateDateSummary(); syncDateInputs();
+      refilter();
+    }
+    sheetClear.addEventListener('click', clearAllFilters);
+    sheetApply.addEventListener('click', closeSheet);
+
+    // Move the control group between the bar and the sheet when crossing the phone tier.
+    function syncFiltersHome() {
+      const inSheet = filtersWrap.parentElement === sheetBody;
+      if (phoneTier.matches === inSheet) return;
+      closeSheet();
+      if (phoneTier.matches) {
+        sheetBody.appendChild(filtersWrap);
+        filtersWrap.classList.add('is-in-sheet');
+      } else {
+        toolbar.insertBefore(filtersWrap, countEl);
+        filtersWrap.classList.remove('is-in-sheet');
+      }
+    }
+    if (phoneTier.addEventListener) phoneTier.addEventListener('change', syncFiltersHome);
+    else phoneTier.addListener(syncFiltersHome);
+    syncFiltersHome();
 
     /* --- Initial render --- */
     addCardsFrom(document);
@@ -2676,7 +3027,7 @@
     const box = el('details', 'abb-trackers');
     const sum = el('summary');
     sum.innerHTML = `<span class="abb-caret">▶</span> Tracker information` +
-                    `<span class="abb-tracker-count">${urls.size} tracker${urls.size === 1 ? '' : 's'}</span>`;
+      `<span class="abb-tracker-count">${urls.size} tracker${urls.size === 1 ? '' : 's'}</span>`;
     box.append(sum, inner);
     table.before(box);
     if (!table.querySelector('tr')) table.remove();              // nothing but trackers? drop the empty shell
@@ -2825,7 +3176,7 @@
       const holder = (prev || next).closest('td, div, p');
       const topicNav = el('span', 'abb-topic-nav');
       if (prev) { prev.textContent = '‹ Previous topic'; prev.title = 'Older topic in this board'; topicNav.appendChild(prev); }
-      if (next) { next.textContent = 'Next topic ›';     next.title = 'Newer topic in this board'; topicNav.appendChild(next); }
+      if (next) { next.textContent = 'Next topic ›'; next.title = 'Newer topic in this board'; topicNav.appendChild(next); }
       const trailWrap = el('span', 'abb-crumb-trail');
       trailWrap.append(...trail.childNodes);
       trail.classList.add('abb-crumbs');
@@ -2858,8 +3209,8 @@
       const head = t.querySelector('tr:first-child td, tr:first-child th');
       const row = t.parentElement.parentElement;
       return head && /^(profile info|messages)$/i.test(strip(head.textContent)) &&
-             row.tagName === 'TR' &&
-             [...row.children].some(c => c !== t.parentElement && c.querySelector('table'));
+        row.tagName === 'TR' &&
+        [...row.children].some(c => c !== t.parentElement && c.querySelector('table'));
     });
     if (sideTable) {
       const side = sideTable.parentElement, row = side.parentElement, cells = [...row.children];
@@ -2919,11 +3270,11 @@
   function init() {
     try {
       const content = document.querySelector('#content');
-      if (isForum)                                       initForumMode();
-      else if (isBook && content)                        initContentMode(content);
-      else if (isSearch || findPosts(document).length)   initListMode();
-      else if (content)                                  initContentMode(content);
-      else                                               initPageMode();
+      if (isForum) initForumMode();
+      else if (isBook && content) initContentMode(content);
+      else if (isSearch || findPosts(document).length) initListMode();
+      else if (content) initContentMode(content);
+      else initPageMode();
       if (blockedScripts.length)
         console.info('[ABB] blocked third-party scripts from:', [...new Set(blockedScripts)].join(', '));
     } catch (err) {
