@@ -34,4 +34,4 @@ it phones lay the page out at ~980px and no breakpoint can fire.
 ![Card view](screenshots/2.png)
 
 ## Licence
-MIT
+GNU General Public License v3.0 (GPL-3.0) — see [LICENSE](LICENSE).
