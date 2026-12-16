@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name         AudiobookBay Enhancer
 // @namespace    https://github.com/vrytired/audiobookbay-enhancer
-// @version      0.3.0
-// @description  Card list view, infinite scroll, category/language/format/bitrate filters, Goodreads ratings & links, Colophon-inspired themes, trackerless (DHT-only) magnet links, and a mobile-friendly responsive layout for ABB (forked from Mhs11294/audiobookbay-enhancer)
-// @license      MIT
+// @version      0.3.1
+// @description  Card list view, infinite scroll, category/language/format/bitrate filters, Goodreads ratings & links, Colophon-inspired themes, trackerless (DHT-only) magnet links, one-click infohash copy, and a mobile-friendly responsive layout for ABB (forked from Mhs11294/audiobookbay-enhancer)
+// @license      GPL-3.0
+// @copyright    2026 Mhs11294, vrytired
 // @homepageURL  https://github.com/vrytired/audiobookbay-enhancer
 // @supportURL   https://github.com/vrytired/audiobookbay-enhancer/issues
 // @include      /^https?:\/\/([a-z0-9-]+\.)*audiobookbay\.[a-z]{2,}(:\d+)?\//
@@ -17,6 +18,23 @@
 // @downloadURL  https://raw.githubusercontent.com/vrytired/audiobookbay-enhancer/main/abb-enhancer.user.js
 // @updateURL    https://raw.githubusercontent.com/vrytired/audiobookbay-enhancer/main/abb-enhancer.user.js
 // ==/UserScript==
+
+/*
+ * AudiobookBay Enhancer
+ * Copyright (C) 2026 Mhs11294, vrytired
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3 of the License.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
 
 (() => {
   'use strict';
@@ -208,6 +226,49 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   }
 
+  // Copy text via the Clipboard API, falling back to execCommand('copy') on HTTP or blocked contexts.
+  async function copyToClipboard(text) {
+    const value = String(text ?? '');
+    if (!value) return false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch { /* fall back to legacy textarea copy */ }
+    }
+
+    const host = document.body || document.documentElement;
+    if (!host || typeof document.execCommand !== 'function') return false;
+
+    const ta = document.createElement('textarea');
+    ta.value = value;
+    ta.setAttribute('readonly', '');
+    ta.setAttribute('aria-hidden', 'true');
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;pointer-events:none;';
+    host.appendChild(ta);
+
+    const sel = document.getSelection?.();
+    const prevRanges = sel ? Array.from({ length: sel.rangeCount }, (_, i) => sel.getRangeAt(i)) : [];
+    const active = document.activeElement;
+    try {
+      ta.focus({ preventScroll: true });
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      return Boolean(document.execCommand('copy'));
+    } catch {
+      return false;
+    } finally {
+      ta.remove();
+      if (sel) {
+        sel.removeAllRanges();
+        prevRanges.forEach(r => sel.addRange(r));
+      }
+      if (active instanceof HTMLElement && active !== ta && active.isConnected) {
+        try { active.focus({ preventScroll: true }); } catch { /* ignore focus errors */ }
+      }
+    }
+  }
+
   /* =====================================================================
      4. Page context
      ===================================================================== */
@@ -299,8 +360,8 @@
      ===================================================================== */
   const CSS = `
     /* ---- base ---- */
-    html[data-abb-scheme="dark"]  { color-scheme: dark; }
-    html[data-abb-scheme="light"] { color-scheme: light; }
+    html[data-abb-scheme="dark"]  { color-scheme: dark; --abb-err: #f87171; }
+    html[data-abb-scheme="light"] { color-scheme: light; --abb-err: #b91c1c; }
     html, body { background: var(--background) !important; margin: 0 !important; }
     html.abb-boot body { visibility: hidden !important; }   /* hidden until init() has built the UI */
     body.abb-list, body.abb-content, body.abb-forum, body.abb-book, body.abb-page {
@@ -344,12 +405,27 @@
     #abb-root .abb-chip a { color: var(--brand); }
     #abb-root .abb-chip a:hover { text-decoration: underline; }
     .abb-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .abb-dl {
+    #abb-root .abb-dl {
       display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
       background: var(--brand-soft); color: var(--brand); border: 1px solid var(--border);
-      border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      border-radius: 8px; font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.5;
+      margin: 0; cursor: pointer; white-space: nowrap;
+      transition: background .15s, color .15s, border-color .15s;
     }
-    .abb-dl:hover { background: var(--brand); color: var(--background); }
+    #abb-root .abb-dl:hover { background: var(--brand); color: var(--background); }
+    #abb-root .abb-dl:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 2px var(--ring); }
+    #abb-root .abb-dl.is-copied,
+    #abb-root .abb-dl.is-copied:hover {
+      background: var(--brand); color: var(--background); border-color: var(--brand);
+    }
+    #abb-root .abb-dl.is-copy-failed,
+    #abb-root .abb-dl.is-copy-failed:hover {
+      background: var(--secondary); color: var(--abb-err); border-color: var(--abb-err);
+    }
+    .abb-sr {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
     .abb-note { font-size: 12px; color: var(--muted-foreground); }
     .abb-desc { color: var(--muted-foreground); text-align: left; }
     .abb-desc p { margin: 0 0 8px; }
@@ -402,7 +478,7 @@
     .abb-swatch.is-active { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
 
     /* Site stylesheets on member/forum pages reach into our header — pin the essentials */
-    #abb-root .abb-header, #abb-root .abb-header h1, #abb-root .abb-toolbar, #abb-root .abb-btn {
+    #abb-root .abb-header, #abb-root .abb-header h1, #abb-root .abb-toolbar, #abb-root .abb-btn, #abb-root .abb-dl {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
     }
     #abb-root .abb-header h1 { font-size: 18px !important; color: var(--foreground) !important; }
@@ -1064,7 +1140,7 @@
       .abb-preset-upd, .abb-preset-del { width: 40px; }
 
       /* download pills are the primary action on a book page */
-      .abb-dl { font-size: 14px; }
+      #abb-root .abb-dl { font-size: 14px; }
       body.abb-book .postInfo a { min-height: 36px; display: inline-flex; align-items: center; line-height: 1.4; }
       body.abb-book .abb-torrent td { padding: 6px 8px; }
       body.abb-book .abb-torrent td:first-child:not([colspan]) { white-space: normal; }
@@ -1086,6 +1162,7 @@
       .abb-title:hover { color: inherit; }
       .abb-btn:hover { background: var(--secondary); }
       #abb-root .abb-btn:hover { color: var(--foreground) !important; }
+      #abb-root .abb-dl:not(.is-copied):not(.is-copy-failed):hover { background: var(--brand-soft); color: var(--brand); }
       .abb-chip-check:hover { border-color: var(--border); }
       .abb-multi-list label:hover { background: transparent; }
       .abb-swatch:hover { border-color: var(--border); }
@@ -1099,7 +1176,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .abb-card, .abb-toggle, .abb-swatch, .abb-caret, .abb-search .abb-input, .abb-adv { transition: none !important; }
+      .abb-card, .abb-toggle, .abb-swatch, .abb-caret, .abb-search .abb-input, .abb-adv, .abb-dl { transition: none !important; }
     }
     @media (prefers-reduced-transparency: reduce) {
       .abb-toolbar { background: var(--background); backdrop-filter: none; }
@@ -1759,7 +1836,104 @@
     return wrap;
   }
 
-  // .torrent / magnet links from a detail page; builds a magnet from the info-hash table if none exists.
+  function base32ToHex(b32) {
+    const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    let bits = 0, val = 0, hex = '';
+    for (const ch of String(b32 || '').toUpperCase()) {
+      const idx = alpha.indexOf(ch);
+      if (idx < 0) return '';
+      val = (val << 5) | idx;
+      bits += 5;
+      if (bits >= 8) {
+        bits -= 8;
+        hex += ((val >> bits) & 0xff).toString(16).padStart(2, '0');
+      }
+    }
+    return hex.length === 40 ? hex : '';
+  }
+
+  function normalizeInfoHash(raw) {
+    const s = strip(String(raw || ''));
+    if (/^[a-f0-9]{40}$/i.test(s)) return s.toLowerCase();
+    if (/^[a-z2-7]{32}$/i.test(s)) return base32ToHex(s);
+    return '';
+  }
+
+  function extractInfoHashFromMagnet(href) {
+    if (!href) return '';
+    try {
+      const url = new URL(href);
+      if (url.protocol !== 'magnet:') return '';
+      for (const xt of url.searchParams.getAll('xt')) {
+        const m = xt.match(/^urn:btih:([a-z0-9]+)$/i);
+        if (m) {
+          const hash = normalizeInfoHash(m[1]);
+          if (hash) return hash;
+        }
+      }
+      for (const xt of url.searchParams.getAll('xt')) {
+        const m = xt.match(/^urn:btmh:1220([a-f0-9]{64})$/i);
+        if (m) return m[1].toLowerCase();
+      }
+    } catch { /* fall back to regex parsing */ }
+
+    const btih = String(href).match(/(?:^|[?&])xt=urn(?::|%3a)btih(?::|%3a)([a-z0-9]+)/i);
+    if (btih) {
+      const hash = normalizeInfoHash(btih[1]);
+      if (hash) return hash;
+    }
+    const btmh = String(href).match(/(?:^|[?&])xt=urn(?::|%3a)btmh(?::|%3a)1220([a-f0-9]{64})/i);
+    return btmh ? btmh[1].toLowerCase() : '';
+  }
+
+  function extractInfoHash(scope, html, links) {
+    for (const href of links.keys()) {
+      if (/^magnet:/i.test(href)) {
+        const hash = extractInfoHashFromMagnet(href);
+        if (hash) return hash;
+      }
+    }
+
+    if (scope) {
+      for (const cell of scope.querySelectorAll('td, th, dt')) {
+        const label = strip(cell.textContent);
+        if (/^info\s*hash\s*:?$/i.test(label)) {
+          const hash = normalizeInfoHash(cell.nextElementSibling?.textContent);
+          if (hash) return hash;
+        }
+        const inlineCell = label.match(/^info\s*hash\s*:\s*([a-z0-9]+)$/i);
+        if (inlineCell) {
+          const hash = normalizeInfoHash(inlineCell[1]);
+          if (hash) return hash;
+        }
+      }
+
+      for (const node of scope.querySelectorAll('[data-infohash], [data-info-hash], [data-hash]')) {
+        const hash = normalizeInfoHash(
+          node.getAttribute('data-infohash') || node.getAttribute('data-info-hash') || node.getAttribute('data-hash')
+        );
+        if (hash) return hash;
+      }
+    }
+
+    for (const href of links.keys()) {
+      if (/^magnet:/i.test(href)) continue;
+      try {
+        const url = new URL(href);
+        for (const key of ['info_hash', 'infohash', 'hash', 'btih']) {
+          const hash = normalizeInfoHash(url.searchParams.get(key));
+          if (hash) return hash;
+        }
+        const pathMatch = url.pathname.match(/\/([a-f0-9]{40})(?:\.torrent)?(?:$|[/?#])/i);
+        if (pathMatch) return pathMatch[1].toLowerCase();
+      } catch { /* ignore malformed download URL */ }
+    }
+
+    const inlineBtih = String(html || '').match(/\burn:btih:([a-f0-9]{40}|[a-z2-7]{32})\b/i);
+    return inlineBtih ? normalizeInfoHash(inlineBtih[1]) : '';
+  }
+
+  // .torrent / magnet links and infohash from a detail page; builds a magnet from metadata if none exists.
   function collectLinks(scope, html, base) {
     const links = new Map(); // href → label
     const add = (href, label) => {
@@ -1774,35 +1948,67 @@
       } catch { /* malformed link */ }
     };
 
-    scope.querySelectorAll('a[href]').forEach(a => {
-      const h = a.getAttribute('href');
-      if (h.startsWith('magnet:')) add(h, '🧲 Magnet');
+    scope?.querySelectorAll('a[href]').forEach(a => {
+      const h = a.getAttribute('href') || '';
+      if (/^magnet:/i.test(h)) add(h, '🧲 Magnet');
       else if (/\.torrent(\?|$)|download\.php|\/downld/i.test(h)) add(abs(h, base), '⬇ Torrent');
     });
-    const inline = html.match(/magnet:\?xt=urn:btih:[A-Za-z0-9]+[^"'\s<>]*/);
+    const inline = String(html || '').match(/magnet:\?xt=urn:btih:[A-Za-z0-9]+[^"'\s<>]*/i);
     if (inline) add(inline[0], '🧲 Magnet');
 
-    if (![...links.keys()].some(h => h.startsWith('magnet:'))) {
-      const cellsAfter = re => [...scope.querySelectorAll('td')]
-        .filter(td => re.test(td.textContent.trim()))
-        .map(td => td.nextElementSibling?.textContent.trim()).filter(Boolean);
-      const [hash] = cellsAfter(/^info hash:?$/i);
-      if (/^[a-f0-9]{40}$/i.test(hash || '')) {
-        const name = scope.querySelector('h1[itemprop="name"], .postTitle h1')?.textContent.trim() || '';
-        add(`magnet:?xt=urn:btih:${hash}&dn=${encodeURIComponent(name)}`, '🧲 Magnet');
-      }
+    const infoHash = extractInfoHash(scope, html, links);
+    if (![...links.keys()].some(h => /^magnet:/i.test(h)) && /^[a-f0-9]{40}$/i.test(infoHash)) {
+      const name = scope?.querySelector('h1[itemprop="name"], .postTitle h1')?.textContent.trim() || '';
+      add(`magnet:?xt=urn:btih:${infoHash}&dn=${encodeURIComponent(name)}`, '🧲 Magnet');
     }
-    return links;
+    return { links, infoHash };
   }
 
-  function linksRow(links) {
+  function buildCopyInfoHashButton(infoHash) {
+    const defaultLabel = '📋 Copy Infohash';
+    const btn = el('button', 'abb-dl abb-copy-hash', defaultLabel);
+    btn.type = 'button';
+    btn.dataset.infohash = infoHash;
+    btn.title = `Copy infohash: ${infoHash}`;
+    btn.setAttribute('aria-label', `Copy torrent infohash ${infoHash}`);
+
+    const status = el('span', 'abb-sr');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+
+    let resetTimer = 0;
+    btn.addEventListener('click', async () => {
+      clearTimeout(resetTimer);
+      const ok = await copyToClipboard(btn.dataset.infohash);
+      btn.classList.toggle('is-copied', ok);
+      btn.classList.toggle('is-copy-failed', !ok);
+      btn.dataset.copyState = ok ? 'copied' : 'failed';
+      btn.textContent = ok ? '✓ Copied' : '✕ Copy failed';
+      status.textContent = ok ? 'Infohash copied to clipboard.' : 'Failed to copy infohash.';
+
+      resetTimer = setTimeout(() => {
+        btn.classList.remove('is-copied', 'is-copy-failed');
+        delete btn.dataset.copyState;
+        btn.textContent = defaultLabel;
+        status.textContent = '';
+      }, ok ? 1800 : 2200);
+    });
+
+    const frag = document.createDocumentFragment();
+    frag.append(btn, status);
+    return frag;
+  }
+
+  function linksRow(data) {
+    const { links, infoHash } = data instanceof Map ? { links: data, infoHash: '' } : (data || { links: new Map(), infoHash: '' });
     const row = el('div', 'abb-links');
-    if (!links.size) row.appendChild(el('span', 'abb-note', 'No download links found.'));
+    if (!links.size && !infoHash) row.appendChild(el('span', 'abb-note', 'No download links found.'));
     links.forEach((label, href) => {
       const a = el('a', 'abb-dl', label);
       a.href = href;
       row.appendChild(a);
     });
+    if (infoHash) row.appendChild(buildCopyInfoHashButton(infoHash));
     return row;
   }
 
@@ -2910,12 +3116,13 @@
           <button type="button" class="abb-btn">Copy address</button>
           <a class="abb-btn" href="${esc(w.href)}">Open in wallet</a>
         </div>`;
-      box.querySelector('button').addEventListener('click', async e => {
-        try {
-          await navigator.clipboard.writeText(w.addr);
-          e.target.textContent = 'Copied ✓';
-          setTimeout(() => { e.target.textContent = 'Copy address'; }, 1500);
-        } catch { /* clipboard blocked: address is selectable */ }
+      const copyBtn = box.querySelector('button');
+      let copyTimer = 0;
+      copyBtn.addEventListener('click', async () => {
+        clearTimeout(copyTimer);
+        const ok = await copyToClipboard(w.addr);
+        copyBtn.textContent = ok ? 'Copied ✓' : 'Copy failed';
+        copyTimer = setTimeout(() => { copyBtn.textContent = 'Copy address'; }, 1500);
       });
       grid.appendChild(box);
     });
